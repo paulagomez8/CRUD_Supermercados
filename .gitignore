@@ -1,0 +1,6 @@
+config/database.go
+*.exe
+*.log
+.DS_Store
+.idea/
+.vscode/

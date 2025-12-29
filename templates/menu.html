@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Supermercados</title>
+    
+    <!-- Bootstrap 5 (solo para grid y utilidades básicas) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .hero-header {
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-header p {
+            font-size: 1.3rem;
+            color: #525252;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .btn-primary-sq {
+            background-color: #000000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-sq:hover {
+            background-color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-sq {
+            border: 2px solid #e0e0e0;
+            color: #1a1a1a;
+            background: transparent;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-sq:hover {
+            border-color: #000000;
+            background-color: #000000;
+            color: white;
+        }
+
+        .btn-export {
+            background-color: #166534;
+            color: white;
+            border-radius: 8px;
+            padding: 14px 28px;
+            font-weight: 600;
+        }
+
+        .btn-export:hover {
+            background-color: #137a40;
+        }
+
+        .menu-section {
+            padding: 4rem 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .menu-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 4rem auto;
+            width: 100px;
+        }
+
+        .logout-section {
+            text-align: center;
+            padding: 4rem 2rem 6rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón exportar arriba -->
+    <div class="text-center my-5">
+        <a href="/exportar-excel" class="btn btn-export">
+            <i class="fas fa-file-excel me-3"></i>Descargar TODA la base en Excel
+        </a>
+    </div>
+
+    <!-- Hero inspirado en Squarespace -->
+    <header class="hero-header">
+        <h1>Sistema de Supermercados</h1>
+        <p class="lead">Gestión completa y profesional de supermercados, categorías y productos. Todo en una plataforma intuitiva y segura.</p>
+    </header>
+
+    <!-- Menú principal -->
+    <section class="menu-section">
+        <!-- Mensaje dinámico -->
+        {{if .Mensaje}}
+        <div class="alert alert-success text-center mb-5 rounded-pill py-3">{{.Mensaje}}</div>
+        {{end}}
+
+        <h2 class="menu-title">Acciones principales</h2>
+
+        <div class="d-grid gap-4 max-w-500 mx-auto">
+            <a href="/supermercado" class="btn btn-primary-sq btn-lg">
+                <i class="fas fa-building me-3"></i>Crear Supermercado
+            </a>
+            <a href="/categoria" class="btn btn-primary-sq btn-lg">
+                <i class="fas fa-tags me-3"></i>Crear Categoría
+            </a>
+            <a href="/producto" class="btn btn-primary-sq btn-lg">
+                <i class="fas fa-box me-3"></i>Agregar Producto
+            </a>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2 class="menu-title">Consultas y listados</h2>
+
+        <div class="d-grid gap-4 max-w-500 mx-auto">
+            <a href="/listar-super" class="btn btn-outline-sq btn-lg">
+                <i class="fas fa-list me-3"></i>Listar Supermercados
+            </a>
+            <a href="/listar-categorias" class="btn btn-outline-sq btn-lg">
+                <i class="fas fa-th-list me-3"></i>Listar Categorías
+            </a>
+            <a href="/listar-productos" class="btn btn-outline-sq btn-lg">
+                <i class="fas fa-search me-3"></i>Listar Productos
+            </a>
+        </div>
+    </section>
+
+    <!-- Cerrar sesión -->
+    <div class="logout-section">
+        <a href="/logout" class="btn btn-link text-decoration-none text-muted">
+            <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
