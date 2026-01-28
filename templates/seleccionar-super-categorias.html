@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seleccionar Supermercado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #ffffff; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; padding: 3rem 1rem; }
+        .page-container { max-width: 900px; margin: 0 auto; }
+        .card { border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); overflow: hidden; background-color: white; }
+        .card-header { background-color: #000000; color: white; padding: 3.5rem 2rem; text-align: center; }
+        .card-header h1 { font-size: 2.4rem; font-weight: 700; margin: 0; }
+        .card-header .fa-list { font-size: 3rem; margin-bottom: 1rem; opacity: 0.9; }
+        .card-body { padding: 3rem; }
+        .super-card { border: 2px solid #e0e0e0; border-radius: 15px; padding: 2rem; text-align: center; transition: all 0.3s ease; margin-bottom: 1.5rem; }
+        .super-card:hover { border-color: #000; box-shadow: 0 8px 25px rgba(0,0,0,0.15); transform: translateY(-5px); }
+        .super-nombre { font-size: 1.6rem; font-weight: 600; color: #000; margin: 1rem 0 0.5rem; }
+        .super-direccion { color: #666; font-size: 1.1rem; }
+        .btn-back { border-radius: 12px; padding: 16px 32px; font-weight: 600; color: #000000; border: 2px solid #e0e0e0; background-color: transparent; transition: all 0.3s ease; }
+        .btn-back:hover { background-color: #000000; color: white; border-color: #000000; }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-list fa-3x"></i>
+                <h1>Listar Categorías</h1>
+                <p class="mt-3 fs-5 opacity-75">Primero elige el supermercado</p>
+            </div>
+            <div class="card-body">
+                {{if .Mensaje}}
+                <div class="alert alert-success text-center fw-bold mb-4">{{.Mensaje}}</div>
+                {{end}}
+
+                <div class="row">
+                    {{range .Supermercados}}
+                    <div class="col-md-6 col-lg-4">
+                        <a href="/listar-categorias-super/{{.ID}}" class="text-decoration-none">
+                            <div class="super-card">
+                                <i class="fas fa-store fa-4x text-dark mb-3"></i>
+                                <div class="super-nombre">{{.Nombre}}</div>
+                                <div class="super-direccion">{{.Direccion}}</div>
+                            </div>
+                        </a>
+                    </div>
+                    {{end}}
+                </div>
+
+                {{if not .Supermercados}}
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-store-slash fa-4x mb-4"></i>
+                    <p class="fs-4">No tienes supermercados registrados aún</p>
+                    <a href="/supermercado" class="btn btn-dark mt-3">Crear mi primer supermercado</a>
+                </div>
+                {{end}}
+
+                <div class="text-center mt-5">
+                    <a href="/" class="btn btn-back">
+                        <i class="fas fa-arrow-left me-2"></i> Volver al menú
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

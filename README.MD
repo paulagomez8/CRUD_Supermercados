@@ -1,21 +1,35 @@
-# Sistema de Supermercados - CRUD Completo en Go
 
-CRUD completo y funcional para gestionar supermercados → categorías → productos con Go (fasthttp), MySQL y Bootstrap 5.
+# Serveur Super – Sistema de Gestión para Supermercados 🛒
 
-## Funcionalidades
-- Crear / editar / eliminar supermercados
-- Gestionar categorías por supermercado
-- Administrar productos por categoría
-- Diseño 100% responsive y moderno
+**Aplicación web completa en Go** para gestionar supermercados, categorías, productos y variantes, con autenticación segura, permisos granulares y exportación a Excel.
 
-## Tecnologías
-- Go 1.25 + fasthttp
-- MySQL
-- Bootstrap 5 + Font Awesome
+🔹 **Backend:** Go (Golang) + fasthttp (alta performance).
+🔹 **Base de datos:** MySQL con esquemas optimizados.
+🔹 **Frontend:** Templates HTML dinámicos + APIs REST.
+🔹 **Seguridad:** Autenticación con bcrypt, cookies HTTPOnly, validación de permisos.
+🔹 **Extras:** Exportación a Excel, manejo de errores robusto, logs detallados.
 
-## Instalación
-```bash
-git clone https://github.com/TU_USUARIO/supermercado-go-crud.git
-cd supermercado-go-crud
-# Copiá config.example.go → config/database.go y pon tus datos
-go run main.go
+---
+
+## 📌 Características principales
+✅ **Gestión de supermercados**: CRUD completo con direcciones y permisos.
+✅ **Categorías y productos**: Jerarquía clara con variantes (ej: "Manzana Roja", "Manzana Verde").
+✅ **Autenticación segura**: Registro, login, logout y gestión de sesiones.
+✅ **Permisos granulares**: Cada usuario solo ve sus propios datos.
+✅ **Exportación a Excel**: Genera informes con un clic.
+✅ **APIs REST**: Para integración con frontend dinámico o móviles.
+✅ **Código modular**: Fácil de extender o personalizar.
+
+---
+
+## 🛠 Instalación
+### Requisitos
+- **Go 1.20+**
+- **MySQL 8.0+**
+- **Git**
+
+### Pasos
+1. **Clona el repositorio**:
+   ```bash
+   git clone https://github.com/paulagomez8/CRUD_Supermercados
+   cd CRUD_Supermercados

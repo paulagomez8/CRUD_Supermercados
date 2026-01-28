@@ -2,205 +2,191 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Iniciar Sesión / Registrarse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercados - Iniciar Sesión / Registrarse</title>
     
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
     <style>
         body {
-            background-color: #ffffff;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             min-height: 100vh;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #1a1a1a;
             display: flex;
             align-items: center;
-            padding: 2rem 1rem;
+            justify-content: center;
+            padding: 2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
-        .auth-container {
+        .auth-card {
             max-width: 420px;
             width: 100%;
-            margin: 0 auto;
-        }
-
-        .card {
             border: none;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
             overflow: hidden;
-            background-color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
         }
-
         .card-header {
-            background-color: #000000;
+            background: linear-gradient(90deg, #000000 0%, #1a1a1a 100%);
             color: white;
             padding: 3rem 2rem 2.5rem;
             text-align: center;
         }
-
-        .card-header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin: 0;
-        }
-
-        .card-header .fa-store {
-            font-size: 2.8rem;
-            margin-bottom: 0.8rem;
+        .card-header i {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
             opacity: 0.9;
         }
-
-        .card-body {
-            padding: 3rem 2.5rem;
+        .card-header h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
         }
-
+        .card-body {
+            padding: 3rem 2.5rem 2.5rem;
+            background: white;
+        }
         .form-title {
             text-align: center;
             font-size: 1.8rem;
             font-weight: 600;
-            margin-bottom: 2.5rem;
-            color: #1a1a1a;
+            margin-bottom: 2rem;
+            color: #212529;
         }
-
         .form-control {
             border-radius: 12px;
             padding: 14px 16px;
             font-size: 1.05rem;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #dee2e6;
+            transition: all 0.3s ease;
         }
-
         .form-control:focus {
             border-color: #000000;
-            box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 0 0 0.25rem rgba(0,0,0,0.08);
         }
-
         .btn-auth {
             background-color: #000000;
             color: white;
             border: none;
             border-radius: 12px;
-            padding: 16px;
+            padding: 14px;
             font-size: 1.1rem;
             font-weight: 600;
             transition: all 0.3s ease;
         }
-
         .btn-auth:hover {
-            background-color: #1a1a1a;
+            background-color: #212529;
             transform: translateY(-2px);
         }
-
         .toggle-text {
             text-align: center;
-            margin-top: 2rem;
+            margin-top: 1.8rem;
             font-size: 1rem;
-            color: #525252;
+            color: #6c757d;
         }
-
         .toggle-link {
             color: #000000;
             font-weight: 600;
             cursor: pointer;
             text-decoration: underline;
         }
-
         .toggle-link:hover {
-            color: #333333;
+            color: #212529;
         }
-
         .alert {
             border-radius: 12px;
             padding: 14px;
             margin-bottom: 1.5rem;
+            font-size: 1rem;
         }
     </style>
 </head>
 <body>
 
-    <div class="auth-container">
-        <div class="card">
-            <div class="card-header">
-                <div class="fa-store"></div>
-                <h1>Supermercados</h1>
-            </div>
-
-            <div class="card-body">
-                <!-- Mensaje de error -->
-                {{if .Error}}
-                <div class="alert alert-danger text-center">{{.Error}}</div>
-                {{end}}
-
-                <!-- Formulario de Login (visible por defecto) -->
-                <div id="login-form">
-                    <h2 class="form-title">Iniciar Sesión</h2>
-                    <form action="/login" method="POST">
-                        <div class="mb-4">
-                            <label class="form-label fw-medium">Correo electrónico</label>
-                            <input type="email" class="form-control" name="username" required autofocus>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label fw-medium">Contraseña</label>
-                            <input type="password" class="form-control" name="password" required>
-                        </div>
-                        <button type="submit" class="btn btn-auth w-100">
-                            Entrar al sistema
-                        </button>
-                    </form>
-
-                    <p class="toggle-text">
-                        ¿No tienes cuenta? <span class="toggle-link" onclick="toggleForm()">Regístrate aquí</span>
-                    </p>
-                </div>
-
-                <!-- Formulario de Registro (oculto) -->
-                <div id="register-form" style="display:none;">
-                    <h2 class="form-title">Crear Cuenta Nueva</h2>
-                    <form action="/register" method="POST">
-                        <div class="mb-4">
-                            <label class="form-label fw-medium">Nombre completo</label>
-                            <input type="text" class="form-control" name="nombre" required>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label fw-medium">Correo electrónico</label>
-                            <input type="email" class="form-control" name="correo" required>
-                        </div>
-                        <div class="mb-4">
-                            <label class="form-label fw-medium">Contraseña</label>
-                            <input type="password" class="form-control" name="password" required minlength="6">
-                        </div>
-                        <button type="submit" class="btn btn-auth w-100">
-                            Crear cuenta
-                        </button>
-                    </form>
-
-                    <p class="toggle-text">
-                        ¿Ya tienes cuenta? <span class="toggle-link" onclick="toggleForm()">Inicia sesión aquí</span>
-                    </p>
-                </div>
-            </div>
-        </div>
+<div class="auth-card card">
+    <div class="card-header">
+        <i class="fas fa-store"></i>
+        <h1>Supermercados</h1>
     </div>
 
-    <script>
-        function toggleForm() {
-            const login = document.getElementById('login-form');
-            const register = document.getElementById('register-form');
-            if (login.style.display === 'none') {
-                login.style.display = 'block';
-                register.style.display = 'none';
-            } else {
-                login.style.display = 'none';
-                register.style.display = 'block';
-            }
-        }
-    </script>
+    <div class="card-body">
+        {{if .Error}}
+        <div class="alert alert-danger text-center" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>{{.Error}}
+        </div>
+        {{end}}
+        {{if .Success}}
+        <div class="alert alert-success text-center" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{.Success}}
+        </div>
+        {{end}}
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <div id="login-form">
+            <h2 class="form-title">Iniciar Sesión</h2>
+            <form action="/login" method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Correo electrónico</label>
+                    <input type="email" class="form-control" name="username" placeholder="tu@correo.com" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Contraseña</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-auth w-100">
+                    <i class="fas fa-sign-in-alt me-2"></i>Entrar al sistema
+                </button>
+            </form>
+
+            <p class="toggle-text mt-4">
+                ¿No tienes cuenta? 
+                <span class="toggle-link" onclick="toggleForm()">Regístrate aquí</span>
+            </p>
+        </div>
+
+        <div id="register-form" style="display:none;">
+            <h2 class="form-title">Crear Cuenta Nueva</h2>
+            <form action="/register" method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Nombre completo</label>
+                    <input type="text" class="form-control" name="nombre" placeholder="Tu nombre" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Correo electrónico</label>
+                    <input type="email" class="form-control" name="correo" placeholder="tu@correo.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Contraseña</label>
+                    <input type="password" class="form-control" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-auth w-100">
+                    <i class="fas fa-user-plus me-2"></i>Crear cuenta
+                </button>
+            </form>
+
+            <p class="toggle-text mt-4">
+                ¿Ya tienes cuenta? 
+                <span class="toggle-link" onclick="toggleForm()">Inicia sesión aquí</span>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleForm() {
+    const login = document.getElementById('login-form');
+    const register = document.getElementById('register-form');
+    if (login.style.display === 'none') {
+        login.style.display = 'block';
+        register.style.display = 'none';
+    } else {
+        login.style.display = 'none';
+        register.style.display = 'block';
+    }
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>

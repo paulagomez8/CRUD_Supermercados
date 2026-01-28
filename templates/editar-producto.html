@@ -121,17 +121,20 @@
             </div>
 
             <div class="card-body">
-                <form method="POST" action="/actualizar-producto">
+                <!-- AÑADIDO: autocomplete="off" en el form -->
+                <form method="POST" action="/actualizar-producto" autocomplete="off">
                     <input type="hidden" name="id" value="{{.Producto.ID}}">
 
                     <div class="mb-4">
                         <label class="form-label">Nombre del producto</label>
-                        <input type="text" name="nombre" value="{{.Producto.Nombre}}" class="form-control" required autofocus>
+                        <!-- AÑADIDO: autocomplete="off" -->
+                        <input type="text" name="nombre" value="{{.Producto.Nombre}}" class="form-control" required autofocus autocomplete="off">
                     </div>
 
                     <div class="mb-5">
                         <label class="form-label">Categoría</label>
-                        <select name="id_cat" class="form-select" required>
+                        <!-- AÑADIDO: autocomplete="off" por consistencia -->
+                        <select name="id_cat" class="form-select" required autocomplete="off">
                             {{range .Categorias}}
                             <option value="{{.ID}}" {{if .Selected}}selected{{end}}>{{.Nombre}}</option>
                             {{end}}

@@ -1,6 +1,41 @@
-config/database.go
+# Binarios compilados
 *.exe
-*.log
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Binarios de Go
+/bin/
+/pkg/
+/obj/
+
+# Archivos de test temporales
+*.test
+*.out
+
+# Dependencias de módulos (si usas vendor, pero normalmente no)
+/vendor/
+
+# Archivos de editores y OS
 .DS_Store
-.idea/
+Thumbs.db
+*.swp
+*~
 .vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs y temporales
+*.log
+
+# Archivos de entorno (¡nunca subas secretos!)
+/.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Si usas Docker local
+docker-compose.override.yml

@@ -119,15 +119,17 @@
             </div>
 
             <div class="card-body">
-                <form method="POST" action="/crear-supermercado">
+                <!-- AÑADIDO: autocomplete="off" en el form -->
+                <form method="POST" action="/crear-supermercado" autocomplete="off">
                     <div class="mb-4">
                         <label class="form-label">Nombre del supermercado</label>
-                        <input type="text" name="nombre" class="form-control" required autofocus>
+                        <!-- AÑADIDO: autocomplete="off" en cada input -->
+                        <input type="text" name="nombre" class="form-control" required autofocus autocomplete="off">
                     </div>
 
                     <div class="mb-5">
                         <label class="form-label">Dirección</label>
-                        <input type="text" name="direccion" class="form-control" required>
+                        <input type="text" name="direccion" class="form-control" required autocomplete="off">
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100">

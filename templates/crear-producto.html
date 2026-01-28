@@ -121,10 +121,11 @@
             </div>
 
             <div class="card-body">
-                <form action="/crear-producto" method="POST">
+                <!-- AÑADIDO: autocomplete="off" en el form -->
+                <form action="/crear-producto" method="POST" autocomplete="off">
                     <div class="mb-4">
                         <label for="id_sup" class="form-label">Supermercado</label>
-                        <select class="form-select" id="id_sup" required>
+                        <select class="form-select" id="id_sup" required autocomplete="off">
                             <option value="">Seleccione un supermercado</option>
                             {{range .Supermercados}}
                             <option value="{{.ID}}">{{.Nombre}}</option>
@@ -134,14 +135,15 @@
 
                     <div class="mb-4">
                         <label for="id_cat" class="form-label">Categoría</label>
-                        <select class="form-select" id="id_cat" name="id_cat" required>
+                        <select class="form-select" id="id_cat" name="id_cat" required autocomplete="off">
                             <option value="">Primero elija un supermercado</option>
                         </select>
                     </div>
 
                     <div class="mb-5">
                         <label for="nombre" class="form-label">Nombre del producto</label>
-                        <input type="text" class="form-control" id="nombre" name="nombre" required autofocus>
+                        <!-- AÑADIDO: autocomplete="off" para evitar sugerencias anteriores -->
+                        <input type="text" class="form-control" id="nombre" name="nombre" required autofocus autocomplete="off">
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100">
