@@ -26,7 +26,7 @@
 ### Requisitos
 - **Go 1.20+**
 - **MySQL 8.0+**
-- **Git**
+
 
 ### Pasos
 1. **Clona el repositorio**:
